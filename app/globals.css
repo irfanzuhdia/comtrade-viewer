@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/*
+ * Palet "panel instrumen relay": netral grafit (bukan slate kebiruan) dan satu aksen teal "sinyal".
+ * slate/blue di-remap supaya semua kelas ikut berubah konsisten.
+ * Warna fasa mengikuti konvensi R-S-T (merah, kuning, biru) yang umum di gardu Indonesia.
+ */
+@theme {
+  --color-slate-50: #f4f5f6;
+  --color-slate-100: #e7e9ec;
+  --color-slate-200: #cfd3d8;
+  --color-slate-300: #b3b9c1;
+  --color-slate-400: #9aa1ac; /* teks sekunder: >= 6.5:1 di atas panel */
+  --color-slate-500: #828a96; /* teks keterangan: >= 4.6:1 di atas panel */
+  --color-slate-600: #5b626c;
+  --color-slate-700: #3a4048;
+  --color-slate-800: #272c33;
+  --color-slate-900: #16191e;
+  --color-slate-950: #0e1013;
+
+  --color-blue-50: #ecfbfd;
+  --color-blue-100: #cff4f8;
+  --color-blue-200: #a3e8f0;
+  --color-blue-300: #6fd6e3;
+  --color-blue-400: #45c2d3;
+  --color-blue-500: #21a3b5;
+  --color-blue-600: #17808f; /* latar tombol: teks putih 4.9:1 */
+  --color-blue-700: #156874;
+  --color-blue-800: #16545e;
+  --color-blue-900: #163f46;
+  --color-blue-950: #0a272c;
+
+  --color-phase-a: #ef5350;
+  --color-phase-b: #f2b93b;
+  --color-phase-c: #4f9cf0;
+  --color-phase-n: #4cc38a;
+}
+
+/* Variabel font dari next/font (app/layout.tsx). */
+@theme inline {
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-slate-950);
+    color: var(--color-slate-100);
+    overflow-x: hidden;
+  }
+
+  /* Tailwind 4 memakai currentColor sebagai warna border bawaan; kembalikan ke garis panel. */
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--color-slate-800);
+  }
+
+  /* Tailwind 4 tidak lagi memberi cursor pointer pada tombol. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Angka pengukuran harus sejajar agar mudah dibandingkan antar baris. */
+  .font-mono,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Fokus keyboard yang jelas di semua elemen interaktif. */
+  :focus-visible {
+    outline: 2px solid var(--color-blue-400);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-blue-600 text-white hover:bg-blue-700;
+}
+@utility btn-secondary {
+  @apply btn border border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800;
+}
+@utility btn-ghost {
+  @apply btn text-slate-300 hover:bg-slate-800 hover:text-white;
+}
+@utility panel {
+  @apply rounded-xl border border-slate-800 bg-slate-900;
+}
+@utility eyebrow {
+  @apply text-[11px] font-semibold tracking-[0.12em] text-slate-400 uppercase;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-slate-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-700);
+  border-radius: 4px;
+}

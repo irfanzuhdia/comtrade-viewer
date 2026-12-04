@@ -1,0 +1,41 @@
+{
+  "name": "comtrade-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web reader for IEEE C37.111 COMTRADE disturbance recordings: oscillogram, symmetrical components and rule-based fault classification.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "samples": "bun scripts/generate-samples.ts",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@react-oauth/google": "^0.13.5",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.87.0",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/jszip": "^3.4.1",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "bun-types": "^1.4.5",
+    "eslint": "^10",
+    "eslint-config-next": "16",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
